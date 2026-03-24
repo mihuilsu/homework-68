@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>homework-68 · Express + MongoDB</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="shortcut icon" href="favicon.svg" type="image/x-icon">
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">homework-68</div>
+      <h1>Express + MongoDB<br />in Docker</h1>
+      <p class="subtitle">// Node.js · Express · Mongoose · Docker Compose</p>
+    </header>
+
+    <!-- Health Status Card -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">System Status</span>
+        <span class="status-dot" id="statusDot"></span>
+      </div>
+      <div class="stats" id="statsGrid">
+        <div class="stat">
+          <div class="stat-label">App</div>
+          <div class="stat-value"><span class="skeleton"></span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Uptime</div>
+          <div class="stat-value"><span class="skeleton"></span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Database</div>
+          <div class="stat-value"><span class="skeleton"></span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Environment</div>
+          <div class="stat-value"><span class="skeleton"></span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Node</div>
+          <div class="stat-value"><span class="skeleton"></span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Memory</div>
+          <div class="stat-value"><span class="skeleton"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- API Endpoints Card -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">REST API Endpoints</span>
+      </div>
+      <div class="endpoints">
+        <a class="endpoint" href="/api/status" target="_blank">
+          <span class="method get">GET</span>
+          <span class="path">/api/status</span>
+          <span class="desc">Health check</span>
+        </a>
+        <a class="endpoint" href="/api/notes" target="_blank">
+          <span class="method get">GET</span>
+          <span class="path">/api/notes</span>
+          <span class="desc">List all notes</span>
+        </a>
+        <div class="endpoint">
+          <span class="method post">POST</span>
+          <span class="path">/api/notes</span>
+          <span class="desc">Create a note</span>
+        </div>
+        <div class="endpoint">
+          <span class="method get">GET</span>
+          <span class="path">/api/notes/:id</span>
+          <span class="desc">Get note by ID</span>
+        </div>
+        <div class="endpoint">
+          <span class="method put">PUT</span>
+          <span class="path">/api/notes/:id</span>
+          <span class="desc">Update a note</span>
+        </div>
+        <div class="endpoint">
+          <span class="method del">DEL</span>
+          <span class="path">/api/notes/:id</span>
+          <span class="desc">Delete a note</span>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <span>© 2026 · mihuilsu · homework-68</span>
+      <a href="https://github.com/mihuilsu/homework-68" target="_blank">github.com/mihuilsu/homework-68</a>
+    </footer>
+  </div>
+
+  <script src="./script.js"></script>
+
+</body>
+
+</html>

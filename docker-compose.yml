@@ -1,0 +1,54 @@
+version: "3.9"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# homework-68 · Docker Compose
+# Services: app (Express) + mongo (MongoDB)
+# ─────────────────────────────────────────────────────────────────────────────
+
+services:
+
+  # ── Express Application ────────────────────────────────────────────────────
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hw68_app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"   # Expose app on http://localhost:3000
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      # Connection string references the 'mongo' service name as the hostname
+      MONGODB_URI: mongodb://mongo:27017/homework68
+    volumes:
+      # Sync source code for live-reload during development.
+      # Changes on the host are immediately reflected inside the container.
+      - ./src:/app/src
+      - ./public:/app/public
+    depends_on:
+      mongo:
+        condition: service_healthy  # Wait until MongoDB passes its health check
+
+  # ── MongoDB ────────────────────────────────────────────────────────────────
+  mongo:
+    image: mongo:7
+    container_name: hw68_mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"   # Expose for optional local GUI tools (Compass, etc.)
+    volumes:
+      # Named volume ensures data persists across container restarts
+      - mongo_data:/data/db
+    healthcheck:
+      # Verify MongoDB is accepting connections before starting the app
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+# ── Named Volumes ──────────────────────────────────────────────────────────────
+volumes:
+  mongo_data:
+    driver: local
